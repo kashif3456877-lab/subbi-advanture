@@ -23,9 +23,18 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
-      - uses: android-actions/setup-android@v4
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        shell: bash
+        run: |
+          sdkmanager_path="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          if [[ -z "$sdkmanager_path" ]]; then
+            echo "Android SDK command-line tools were not found on the runner." >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$sdkmanager_path" --licenses >/dev/null
+          set -o pipefail
+          "$sdkmanager_path" "platforms;android-35" "build-tools;35.0.0"
       - run: npm ci
       - run: npm run android:apk
       - uses: actions/upload-artifact@v7
