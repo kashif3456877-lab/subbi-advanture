@@ -1,0 +1,6 @@
+{
+  "name": "Subbi Adventure",
+  "description": "A colorful, story-driven 2D cartoon platformer starring Subbi and Bobo on a quest to rescue the five magical stars of Happy Kingdom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
